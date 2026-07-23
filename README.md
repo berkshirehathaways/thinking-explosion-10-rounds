@@ -113,5 +113,26 @@ Memory Wall은 아무리 열심히 해도 전체 성과가 더 늘지 않는 병
 2. 10라운드에서 중심 통찰을 만든 뒤, 11라운드에서 그 통찰이 기존 게임판 안의 개선인지 구조 전환인지 검사합니다.
 3. 구조 점프 가설 세 가지 가운데 하나를 골라 7일짜리 실험으로 옮깁니다.
 
+## Ouroboros에 연결하기
+
+이 저장소에는 사고폭발도구 11회전과 메타프롬프트 공장을 Ouroboros의
+UserLevel plugin으로 연결하는 패키지가 포함되어 있습니다. 플러그인은
+Ouroboros Core에 방법론을 박아 넣지 않고, 11회전 계약과 실행 프롬프트를
+Seed handoff로 만든 뒤 정상적인 `ouroboros auto` 흐름에 넘깁니다.
+
+```bash
+ouroboros plugin add \
+  https://github.com/berkshirehathaways/thinking-explosion-10-rounds \
+  --plugin thinking-explosion-11-rounds
+
+ooo thinking-explosion prepare \
+  --goal "검토할 생각이나 문제를 구조 전환 가설로 발전시킨다"
+ouroboros auto "$(cat .ouroboros/thinking-explosion-11-rounds/auto_goal.txt)"
+```
+
+자세한 권한, handoff 산출물, 개발자 실행법은
+[Ouroboros 플러그인 안내](plugins/thinking-explosion-11-rounds/README.md)를
+확인해 주세요.
+
 생각을 빨리 끝내지 않기.  
 그 한 가지 원칙이, 매끈한 답보다 살아 있는 판단을 만들어 줍니다.

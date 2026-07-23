@@ -1,0 +1,118 @@
+{
+  "schema_version": "0.1",
+  "name": "thinking-explosion-11-rounds",
+  "version": "0.1.0",
+  "description": "사고폭발도구 10회전과 선택 확장인 11회전 와이드 I/O 전환기를 Ouroboros handoff로 연결합니다.",
+  "source": {
+    "type": "local_path",
+    "path": "plugins/thinking-explosion-11-rounds",
+    "repository": "https://github.com/berkshirehathaways/thinking-explosion-10-rounds"
+  },
+  "commands": [
+    {
+      "namespace": "thinking-explosion",
+      "name": "inspect",
+      "summary": "사고폭발도구 11회전과 메타프롬프트 공장 handoff 계약을 점검합니다.",
+      "usage": "ooo thinking-explosion inspect",
+      "risk": "read_only",
+      "requires_confirmation": false,
+      "arguments": [],
+      "permissions": ["filesystem:read"]
+    },
+    {
+      "namespace": "thinking-explosion",
+      "name": "prepare",
+      "summary": "11회전 사고 계약과 메타프롬프트를 Seed handoff로 준비합니다.",
+      "usage": "ooo thinking-explosion prepare --goal <goal>",
+      "risk": "write",
+      "requires_confirmation": false,
+      "arguments": [
+        {
+          "name": "goal",
+          "type": "string",
+          "required": true,
+          "description": "사고 과정을 통해 만들고 싶은 판단 또는 결과입니다."
+        },
+        {
+          "name": "starting_point",
+          "type": "string",
+          "required": false,
+          "description": "지금 붙잡고 있는 생각이나 문제입니다."
+        },
+        {
+          "name": "context",
+          "type": "string",
+          "required": false,
+          "description": "관련된 사람, 조직, 고객, 경험, 제약입니다."
+        },
+        {
+          "name": "current_improvement",
+          "type": "string",
+          "required": false,
+          "description": "이미 생각한 10~30% 개선안입니다."
+        },
+        {
+          "name": "suspected_assumption",
+          "type": "string",
+          "required": false,
+          "description": "11회전에서 특히 의심할 전제입니다."
+        },
+        {
+          "name": "output",
+          "type": "path",
+          "required": false,
+          "description": "handoff 산출물을 쓸 디렉터리입니다."
+        }
+      ],
+      "permissions": ["filesystem:read", "filesystem:write"]
+    }
+  ],
+  "capabilities": [
+    {
+      "name": "seed",
+      "access": "write",
+      "reason": "사고폭발도구의 입력·라운드·결과 계약을 Seed handoff로 구조화합니다."
+    },
+    {
+      "name": "provenance",
+      "access": "write",
+      "reason": "사용한 사고폭발도구와 메타프롬프트 공장 원천 문서를 기록합니다."
+    },
+    {
+      "name": "handoff",
+      "access": "attach",
+      "reason": "생성한 사고 계약과 실행 프롬프트를 Ouroboros auto에 넘깁니다."
+    },
+    {
+      "name": "progress",
+      "access": "write",
+      "reason": "11회전 준비 상태와 산출물 위치를 보고합니다."
+    }
+  ],
+  "permissions": [
+    {
+      "scope": "filesystem:read",
+      "risk": "read_only",
+      "required": true,
+      "reason": "플러그인 계약과 원천 문서 경로를 점검합니다."
+    },
+    {
+      "scope": "filesystem:write",
+      "risk": "write",
+      "required": true,
+      "reason": "Ouroboros handoff용 Seed brief, meta-prompt, JSON을 씁니다."
+    }
+  ],
+  "entrypoint": {
+    "type": "command",
+    "command": "python -m thinking_explosion_plugin"
+  },
+  "audit": {
+    "events": [
+      "plugin.invoked",
+      "plugin.permission_used",
+      "plugin.completed",
+      "plugin.failed"
+    ]
+  }
+}
