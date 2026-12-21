@@ -3,6 +3,16 @@
 
 사고폭발도구 10회전은 하나의 생각을 바로 결론으로 쓰지 않고, AI와 함께 10번 다른 압력으로 밀어붙여 더 깊고 날카로운 중심 통찰로 바꾸는 사고 훈련법입니다.
 
+## 어떤 프롬프트를 쓸까요?
+
+| 지금 필요한 판단 | 복사할 프롬프트 |
+| --- | --- |
+| 내 생각의 중심을 한 문장으로 잡고 싶습니다. | [기본 10회전](prompts/thinking-explosion-10-rounds.md) |
+| 현재 개선안이 놓친 전제나 병목을 찾아 작은 실험을 정하고 싶습니다. | [11회전 와이드 I/O](prompts/11-round-wide-io-version.md) |
+| 다른 구조가 실제로 어떻게 작동할지 안내문이나 초안까지 만들어 비교하고 싶습니다. | [11회전 메가쿠킹](prompts/11-round-megacooking-version.md) |
+
+메가쿠킹은 세 번째 프롬프트를 선택할 때만 켜집니다. 앞의 열 회전은 같고, 11회전에서 구조 가설을 각각 발전시킨 뒤 작은 산출물과 근거를 나란히 놓고 비교합니다.
+
 ## 영감
 이 방법론은 AI 프론티어 팟캐스트의 최승준님의 문제의식에서 영감을 받아 정리했습니다.
 
@@ -78,6 +88,7 @@ Memory Wall은 아무리 열심히 해도 전체 성과가 더 늘지 않는 병
 자세한 프롬프트는 아래 문서를 확인해 주세요.
 - [기본 프롬프트](prompts/thinking-explosion-10-rounds.md)
 - [11회전 복붙용 프롬프트](prompts/11-round-wide-io-version.md)
+- [11회전 메가쿠킹 프롬프트](prompts/11-round-megacooking-version.md)
 - [짧은 버전](prompts/short-version.md)
 - [글쓰기 버전](prompts/writing-version.md)
 - [전략 버전](prompts/strategy-version.md)
@@ -87,11 +98,14 @@ Memory Wall은 아무리 열심히 해도 전체 성과가 더 늘지 않는 병
 - [사업 아이디어 예시](examples/example-business-idea.md)
 - [자기 성찰 예시](examples/example-self-reflection.md)
 - [와이드 I/O 전략 예시](examples/example-wide-io-strategy.md)
+- [메가쿠킹으로 독서모임과 글쓰기 문제 풀기](examples/example-megacooking.md)
 
 ## 문서 안내
 - [철학](docs/philosophy.md)
 - [작동 방식](docs/how-it-works.md)
 - [선택 확장: 와이드 I/O 전환기](docs/wide-io-round.md)
+- [메가쿠킹 사용 안내](docs/megacooking-mode.md)
+- [메가쿠킹 평가 안내와 빈 기록 양식](docs/megacooking-evaluation.md)
 - [라이선스 선택 안내](docs/license-guide.md)
 - [기여 안내](CONTRIBUTING.md)
 - [임시 라이선스 안내](LICENSE_NOTES.md)
@@ -112,6 +126,12 @@ Memory Wall은 아무리 열심히 해도 전체 성과가 더 늘지 않는 병
 1. [11회전 복붙용 프롬프트](prompts/11-round-wide-io-version.md)를 복사하거나, 기본 프롬프트에 "11회전까지 진행해 주세요"라고 덧붙입니다.
 2. 10라운드에서 중심 통찰을 만든 뒤, 11라운드에서 그 통찰이 기존 게임판 안의 개선인지 구조 전환인지 검사합니다.
 3. 구조 점프 가설 세 가지 가운데 하나를 골라 7일짜리 실험으로 옮깁니다.
+
+### 11회전에서 메가쿠킹 사용
+1. [메가쿠킹 프롬프트](prompts/11-round-megacooking-version.md)의 코드 블록 하나를 통째로 복사합니다.
+2. 맨 아래에 문제, 목표, 반드시 지킬 제약을 적고 AI에 보냅니다. 나머지는 아는 만큼만 채우세요.
+3. 10회전의 중심 통찰을 읽고, 11회전에서 같은 기준으로 비교한 세 후보의 산출물과 근거를 살펴봅니다.
+4. 추천 이유와 아직 확인하지 못한 부분을 읽습니다. 어떤 관찰이 선택을 바꿀지 정하고 7일 동안 작은 실험으로 확인합니다.
 
 생각을 빨리 끝내지 않기.  
 그 한 가지 원칙이, 매끈한 답보다 살아 있는 판단을 만들어 줍니다.
