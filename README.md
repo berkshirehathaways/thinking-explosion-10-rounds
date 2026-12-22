@@ -1,6 +1,8 @@
 # 사고폭발도구 10회전
 ## Thinking Explosion 10 Rounds
 
+[MIT License](LICENSE)
+
 사고폭발도구 10회전은 하나의 생각을 바로 결론으로 쓰지 않고, AI와 함께 10번 다른 압력으로 밀어붙여 더 깊고 날카로운 중심 통찰로 바꾸는 사고 훈련법입니다.
 
 ## 어떤 프롬프트를 쓸까요?
@@ -106,15 +108,19 @@ Memory Wall은 아무리 열심히 해도 전체 성과가 더 늘지 않는 병
 - [선택 확장: 와이드 I/O 전환기](docs/wide-io-round.md)
 - [메가쿠킹 사용 안내](docs/megacooking-mode.md)
 - [메가쿠킹 평가 안내와 빈 기록 양식](docs/megacooking-evaluation.md)
-- [라이선스 선택 안내](docs/license-guide.md)
+- [MIT 라이선스 사용 안내](docs/license-guide.md)
 - [기여 안내](CONTRIBUTING.md)
-- [임시 라이선스 안내](LICENSE_NOTES.md)
+- [라이선스 적용 범위](LICENSE_NOTES.md)
 
-## 저작권 및 사용 안내
-- **"사고폭발도구 10회전"** 이름과 설명 문서는 작성자의 창작물입니다.
-- 학습과 개인 활용은 누구나 자유롭게 하실 수 있습니다.
-- 원문 복제나 상업적 재배포를 하실 때는 출처 표기를 권장합니다.
-- 정식 라이선스를 확정하기 전에는 [LICENSE_NOTES.md](LICENSE_NOTES.md)와 [docs/license-guide.md](docs/license-guide.md)를 먼저 확인해 주세요.
+## 라이선스
+
+이 저장소는 **메가쿠킹 버전을 포함해 [MIT 라이선스](LICENSE)**로 공개합니다.
+
+- 사용, 복제, 수정, 병합, 배포와 상업적 이용을 허용합니다.
+- 복사본이나 자료의 상당 부분을 포함하는 배포물에는 저작권 고지와 MIT 라이선스의 허가 고지를 함께 유지해 주세요.
+- 자료는 보증 없이 제공됩니다. 자세한 조건은 [LICENSE](LICENSE) 원문을 확인해 주세요.
+
+적용 범위는 [라이선스 안내](LICENSE_NOTES.md), 활용 방법은 [MIT 라이선스 사용 안내](docs/license-guide.md)에 정리했습니다.
 
 ## 빠른 시작
 ### 10회전 기본 사용
